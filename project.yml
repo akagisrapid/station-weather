@@ -1,0 +1,48 @@
+name: StationWeather
+options:
+  bundleIdPrefix: shuya
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: ja
+settings:
+  base:
+    DEVELOPMENT_TEAM: TPXR4FNVUK
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  StationWeather:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - target: StationWeatherWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: shuya.StationWeather
+        CODE_SIGN_ENTITLEMENTS: App/StationWeather.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 駅の天気予報
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: ウィジェットで現在地周辺の気圧を調べるために現在地を使用します
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+  StationWeatherWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes: [Info.plist]
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: shuya.StationWeather.Widget
+        CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 駅の天気予報
+        SKIP_INSTALL: YES
