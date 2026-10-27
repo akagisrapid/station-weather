@@ -7,21 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		03873C02A4E9AB39DDEC6FB7 /* OFL-MPLUSRounded1c.txt in Resources */ = {isa = PBXBuildFile; fileRef = DDD52D6A53501F1ACDBBABE5 /* OFL-MPLUSRounded1c.txt */; };
 		09F21779FDDEBC231FC3CDE4 /* SignFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */; };
-		0D9669C3A99AC0862249324C /* OFL-ZenAntiqueSoft.txt in Resources */ = {isa = PBXBuildFile; fileRef = 00129F3A470E57259689AFA8 /* OFL-ZenAntiqueSoft.txt */; };
 		11CD5761032932AF4A8CD73F /* ForecastSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077037552165C839490CE2BC /* ForecastSettingsView.swift */; };
 		2731A2010155E9FB4588243D /* SharedSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2E7112B761EEB42367AB70 /* SharedSettings.swift */; };
-		4CDA6D5B1D0E1CAC8989C57A /* ZenMaruGothic-Medium-Sign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E8656CF1CBD2DA597B6E8B03 /* ZenMaruGothic-Medium-Sign.ttf */; };
 		6132F7597A9443AB2AE3F5EE /* OFL-ZenMaruGothic.txt in Resources */ = {isa = PBXBuildFile; fileRef = 92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */; };
 		65BA279DB2A3EA4BAD4B949B /* StationWeatherWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0D97EFE988A3CD3896F7001 /* StationWeatherWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8D68872E45B4834AC3462E73 /* StationForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96F589A517A57CBBA7E8D3E /* StationForecast.swift */; };
-		A1661F541AFB9495CA56DCDE /* MPLUSRounded1c-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2B149C20CAABF3B6C4172AB4 /* MPLUSRounded1c-Bold.ttf */; };
+		927FA36EB6CAD9BB37DAB179 /* ZenMaruGothic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */; };
 		A72548ED17C640E2017D9D9D /* StationWeatherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FDB378CA2984B107BEB7DC /* StationWeatherApp.swift */; };
 		B7AE5011D717E2A29078989A /* StationForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96F589A517A57CBBA7E8D3E /* StationForecast.swift */; };
 		D6F756F784F571BE9F192141 /* SharedSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2E7112B761EEB42367AB70 /* SharedSettings.swift */; };
 		DE93C8D92D3E865942FFF8FF /* StationWeatherProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */; };
-		E19B40C2E913D5C1A89AA863 /* ZenAntiqueSoft-Regular-Sign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FDD8A2EDC5C9BC375F3475C /* ZenAntiqueSoft-Regular-Sign.ttf */; };
 		FFCE41E2DB1A7BE610C00724 /* StationWeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */; };
 /* End PBXBuildFile section */
 
@@ -50,21 +46,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		00129F3A470E57259689AFA8 /* OFL-ZenAntiqueSoft.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ZenAntiqueSoft.txt"; sourceTree = "<group>"; };
 		077037552165C839490CE2BC /* ForecastSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastSettingsView.swift; sourceTree = "<group>"; };
 		1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignFonts.swift; sourceTree = "<group>"; };
-		2B149C20CAABF3B6C4172AB4 /* MPLUSRounded1c-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MPLUSRounded1c-Bold.ttf"; sourceTree = "<group>"; };
 		3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherWidget.swift; sourceTree = "<group>"; };
 		3A42040EC67276FA2E1F409E /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		40DA1913CDE6B94CF494563E /* StationWeather.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StationWeather.entitlements; sourceTree = "<group>"; };
 		42C53840A53C631BEADAE8F7 /* StationWeather.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StationWeather.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherProvider.swift; sourceTree = "<group>"; };
 		92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ZenMaruGothic.txt"; sourceTree = "<group>"; };
-		9FDD8A2EDC5C9BC375F3475C /* ZenAntiqueSoft-Regular-Sign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ZenAntiqueSoft-Regular-Sign.ttf"; sourceTree = "<group>"; };
 		B6FDB378CA2984B107BEB7DC /* StationWeatherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherApp.swift; sourceTree = "<group>"; };
 		DB2E7112B761EEB42367AB70 /* SharedSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSettings.swift; sourceTree = "<group>"; };
-		DDD52D6A53501F1ACDBBABE5 /* OFL-MPLUSRounded1c.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-MPLUSRounded1c.txt"; sourceTree = "<group>"; };
-		E8656CF1CBD2DA597B6E8B03 /* ZenMaruGothic-Medium-Sign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ZenMaruGothic-Medium-Sign.ttf"; sourceTree = "<group>"; };
+		E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ZenMaruGothic-Bold.ttf"; sourceTree = "<group>"; };
 		E96F589A517A57CBBA7E8D3E /* StationForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationForecast.swift; sourceTree = "<group>"; };
 		F0D97EFE988A3CD3896F7001 /* StationWeatherWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = StationWeatherWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -73,12 +65,8 @@
 		0AA28A755FDFC49D8F3FB011 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				2B149C20CAABF3B6C4172AB4 /* MPLUSRounded1c-Bold.ttf */,
-				DDD52D6A53501F1ACDBBABE5 /* OFL-MPLUSRounded1c.txt */,
-				00129F3A470E57259689AFA8 /* OFL-ZenAntiqueSoft.txt */,
 				92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */,
-				9FDD8A2EDC5C9BC375F3475C /* ZenAntiqueSoft-Regular-Sign.ttf */,
-				E8656CF1CBD2DA597B6E8B03 /* ZenMaruGothic-Medium-Sign.ttf */,
+				E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -217,12 +205,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1661F541AFB9495CA56DCDE /* MPLUSRounded1c-Bold.ttf in Resources */,
-				03873C02A4E9AB39DDEC6FB7 /* OFL-MPLUSRounded1c.txt in Resources */,
-				0D9669C3A99AC0862249324C /* OFL-ZenAntiqueSoft.txt in Resources */,
 				6132F7597A9443AB2AE3F5EE /* OFL-ZenMaruGothic.txt in Resources */,
-				E19B40C2E913D5C1A89AA863 /* ZenAntiqueSoft-Regular-Sign.ttf in Resources */,
-				4CDA6D5B1D0E1CAC8989C57A /* ZenMaruGothic-Medium-Sign.ttf in Resources */,
+				927FA36EB6CAD9BB37DAB179 /* ZenMaruGothic-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

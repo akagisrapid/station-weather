@@ -35,11 +35,9 @@ iOSのウィジェットとして再現する。レトロで実物に忠実な�
 - [ ] OFLのライセンス表記をアプリ内に表示する
 
 ## まだ実機で確認できていない点(ビルド未確認のコード)
-- `UIFontDescriptor.withMatrix` による長体がSwiftUIのFontに反映されるか
-  (反映されない場合は別の方法に置き換える)
 - `CaptionPlate` の `.fixedSize()` による幅揃えが小さいウィジェットで収まるか
 - AppIntentの `Switch / Case / DefaultCase` によるパラメータサマリー
-- フォントのPostScript名:`ZenAntiqueSoft-Regular` / `ZenMaruGothic-Medium` / `RoundedMplus1c-Bold`
+- フォントのPostScript名:`ZenMaruGothic-Bold`(看板の文字はすべてこの1書体)
 
 ## 今後の候補
 - アプリの設定画面の上部に、ウィジェットと同じパネルをプレビュー表示する

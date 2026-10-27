@@ -81,8 +81,9 @@ struct StationWeatherView: View {
                 VStack(spacing: 1) {
                     ForEach(footerLines, id: \.self) { Text($0) }
                 }
-                .font(SignFont.condensed(SignFont.footer, size: 11, width: SignFont.footerWidth))
+                .font(SignFont.font(11))
                 .foregroundStyle(footerColor)
+                .tracking(11 * -0.06)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 Attribution(size: 6)
@@ -100,8 +101,9 @@ struct StationWeatherView: View {
             LampGrid(lit: entry.forecast, spacing: 10, labelSize: 10)
                 .frame(maxHeight: .infinity)
             Text(footerLines.joined(separator: "-"))
-                .font(SignFont.condensed(SignFont.footer, size: 15, width: SignFont.footerWidth))
+                .font(SignFont.font(15))
                 .foregroundStyle(footerColor)
+                .tracking(15 * -0.06)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             HStack {
@@ -207,7 +209,7 @@ struct LampView: View {
             VStack(spacing: 0) {
                 LampIcon(kind: kind)
                 Text(kind.label)
-                    .font(SignFont.font(SignFont.label, labelSize))
+                    .font(SignFont.font(labelSize))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .foregroundStyle(.black)
@@ -262,11 +264,11 @@ struct LampIcon: View {
             case .better:
                 drawSun(ctx, c: CGPoint(x: w / 2, y: h / 2), r: s * 0.26)
             case .downhill:
-                drawCloud(ctx, c: CGPoint(x: w * 0.45, y: h * 0.52), r: s * 0.38)
+                drawCloud(ctx, c: CGPoint(x: w * 0.49, y: h * 0.52), s: s, shape: .tall)
                 drawArrow(ctx, at: CGPoint(x: w * 0.85, y: h * 0.24), len: s * 0.3, up: false)
             case .uphill:
-                drawSun(ctx, c: CGPoint(x: w * 0.45, y: h * 0.38), r: s * 0.2)
-                drawCloud(ctx, c: CGPoint(x: w * 0.45, y: h * 0.68), r: s * 0.3)
+                drawSun(ctx, c: CGPoint(x: w * 0.42, y: h * 0.44), r: s * 0.25)
+                drawCloud(ctx, c: CGPoint(x: w * 0.46, y: h * 0.72), s: s, shape: .wide)
                 drawArrow(ctx, at: CGPoint(x: w * 0.85, y: h * 0.24), len: s * 0.3, up: true)
             case .worse:
                 drawRain(ctx, size: size)
@@ -288,18 +290,36 @@ struct LampIcon: View {
                  with: .color(Palette.sunRed))
     }
 
-    private func drawCloud(_ ctx: GraphicsContext, c: CGPoint, r: CGFloat) {
-        let blobs: [(CGFloat, CGFloat, CGFloat)] = [
-            (-0.62, 0.12, 0.42), (-0.2, -0.24, 0.52), (0.32, -0.08, 0.5), (0.7, 0.2, 0.36),
-        ]
-        for (dx, dy, rr) in blobs {
-            ctx.fill(Path(ellipseIn: CGRect(x: c.x + dx * r - rr * r, y: c.y + dy * r - rr * r,
-                                            width: rr * r * 2, height: rr * r * 2)),
+    /// 実物の写真からなぞった雲。座標と半径は s(絵柄の短辺)に対する比
+    private enum CloudShape {
+        case tall  // 下り坂:左側が3段に盛り上がった入道雲、底は平ら
+        case wide  // 上り坂:横長で、上下ともでこぼこ
+
+        var blobs: [(CGFloat, CGFloat, CGFloat)] {
+            switch self {
+            case .tall:
+                [(-0.17, -0.24, 0.15), (-0.22, -0.07, 0.21), (0.02, -0.03, 0.13),
+                 (-0.25, 0.13, 0.22), (0.09, 0.14, 0.18), (0.33, 0.24, 0.17)]
+            case .wide:
+                [(-0.28, -0.06, 0.16), (-0.05, -0.09, 0.16), (0.17, -0.07, 0.16), (0.35, -0.02, 0.12),
+                 (-0.40, 0.06, 0.11), (-0.33, 0.09, 0.13), (-0.09, 0.10, 0.13), (0.13, 0.10, 0.14),
+                 (0.38, 0.06, 0.13)]
+            }
+        }
+    }
+
+    private func drawCloud(_ ctx: GraphicsContext, c: CGPoint, s: CGFloat, shape: CloudShape) {
+        for (dx, dy, r) in shape.blobs {
+            ctx.fill(Path(ellipseIn: CGRect(x: c.x + (dx - r) * s, y: c.y + (dy - r) * s,
+                                            width: r * s * 2, height: r * s * 2)),
                      with: .color(Palette.cloud))
         }
-        ctx.fill(Path(roundedRect: CGRect(x: c.x - r, y: c.y, width: r * 2, height: r * 0.56),
-                      cornerRadius: r * 0.28),
-                 with: .color(Palette.cloud))
+        if shape == .tall {  // 平らな底
+            ctx.fill(Path(roundedRect: CGRect(x: c.x - s * 0.5, y: c.y + s * 0.17,
+                                              width: s, height: s * 0.23),
+                          cornerRadius: s * 0.115),
+                     with: .color(Palette.cloud))
+        }
     }
 
     private func drawArrow(_ ctx: GraphicsContext, at c: CGPoint, len: CGFloat, up: Bool) {

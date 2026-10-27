@@ -11,9 +11,7 @@
 	<true/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>ZenAntiqueSoft-Regular-Sign.ttf</string>
-		<string>ZenMaruGothic-Medium-Sign.ttf</string>
-		<string>MPLUSRounded1c-Bold.ttf</string>
+		<string>ZenMaruGothic-Bold.ttf</string>
 	</array>
 </dict>
 </plist>
