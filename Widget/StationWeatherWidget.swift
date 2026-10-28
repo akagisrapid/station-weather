@@ -75,17 +75,20 @@ struct StationWeatherView: View {
     // 中:左に看板文字、右にランプ
     private var medium: some View {
         HStack(spacing: 10) {
-            VStack(spacing: 6) {
-                Header(titleSize: 18, captionSize: 7.5)
+            // 看板文字はひと固まりにして、余白は上下に振り分ける
+            VStack(spacing: 0) {
                 Spacer(minLength: 0)
+                Header(titleSize: 21, captionSize: 8.5)
                 VStack(spacing: 1) {
                     ForEach(footerLines, id: \.self) { Text($0) }
                 }
-                .font(SignFont.font(11))
+                .font(SignFont.font(12))
                 .foregroundStyle(footerColor)
-                .tracking(11 * -0.06)
+                .tracking(12 * -0.06)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
+                .padding(.top, 8)
+                Spacer(minLength: 0)
                 Attribution(size: 6)
             }
             .frame(maxWidth: .infinity)
