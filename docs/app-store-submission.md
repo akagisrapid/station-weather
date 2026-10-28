@@ -4,8 +4,10 @@
 
 | 項目 | 値 |
 |---|---|
-| プライバシーポリシー | TODO: `https://akagisrapid.github.io/station-weather-support/privacy`（本体リポジトリが Private なので、`station-weather-support` を作って GitHub Pages で公開する。原稿は [privacy-policy.md](privacy-policy.md)） |
-| サポート | TODO: `https://akagisrapid.github.io/station-weather-support/` |
+| プライバシーポリシー | https://akagisrapid.github.io/station-weather-support/privacy.html |
+| サポート | https://akagisrapid.github.io/station-weather-support/ |
+
+本体リポジトリが Private なので、公開用の [station-weather-support](https://github.com/akagisrapid/station-weather-support)（GitHub Pages）に置いている。ポリシーを変えるときはあちらの `privacy.md` を直す。
 
 ## App Privacy（栄養ラベル）
 
