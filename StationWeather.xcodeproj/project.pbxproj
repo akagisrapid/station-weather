@@ -7,17 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03178480C0038C86938D738C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C1A832610BCAD2863713B26 /* Assets.xcassets */; };
 		09F21779FDDEBC231FC3CDE4 /* SignFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */; };
 		11CD5761032932AF4A8CD73F /* ForecastSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077037552165C839490CE2BC /* ForecastSettingsView.swift */; };
 		2731A2010155E9FB4588243D /* SharedSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2E7112B761EEB42367AB70 /* SharedSettings.swift */; };
-		6132F7597A9443AB2AE3F5EE /* OFL-ZenMaruGothic.txt in Resources */ = {isa = PBXBuildFile; fileRef = 92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */; };
 		65BA279DB2A3EA4BAD4B949B /* StationWeatherWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0D97EFE988A3CD3896F7001 /* StationWeatherWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		85AE6D3BD5B6D68CA747BCCB /* OFL-ZenMaruGothic.txt in Resources */ = {isa = PBXBuildFile; fileRef = 78F3DA5FABF1F811ACAF8707 /* OFL-ZenMaruGothic.txt */; };
+		8CD3B05C889CF7E8F9011000 /* ZenMaruGothic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F94DC530B33560ECEA98723B /* ZenMaruGothic-Bold.ttf */; };
 		8D68872E45B4834AC3462E73 /* StationForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96F589A517A57CBBA7E8D3E /* StationForecast.swift */; };
-		927FA36EB6CAD9BB37DAB179 /* ZenMaruGothic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */; };
 		A72548ED17C640E2017D9D9D /* StationWeatherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FDB378CA2984B107BEB7DC /* StationWeatherApp.swift */; };
 		B7AE5011D717E2A29078989A /* StationForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96F589A517A57CBBA7E8D3E /* StationForecast.swift */; };
 		D6F756F784F571BE9F192141 /* SharedSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2E7112B761EEB42367AB70 /* SharedSettings.swift */; };
 		DE93C8D92D3E865942FFF8FF /* StationWeatherProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */; };
+		FBA88E05CCCFB78AA1CA2199 /* OFL-ZenMaruGothic.txt in Resources */ = {isa = PBXBuildFile; fileRef = 78F3DA5FABF1F811ACAF8707 /* OFL-ZenMaruGothic.txt */; };
 		FFCE41E2DB1A7BE610C00724 /* StationWeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */; };
 /* End PBXBuildFile section */
 
@@ -52,28 +54,21 @@
 		3A42040EC67276FA2E1F409E /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		40DA1913CDE6B94CF494563E /* StationWeather.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StationWeather.entitlements; sourceTree = "<group>"; };
 		42C53840A53C631BEADAE8F7 /* StationWeather.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StationWeather.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		78F3DA5FABF1F811ACAF8707 /* OFL-ZenMaruGothic.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ZenMaruGothic.txt"; sourceTree = "<group>"; };
 		8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherProvider.swift; sourceTree = "<group>"; };
-		92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ZenMaruGothic.txt"; sourceTree = "<group>"; };
+		8C1A832610BCAD2863713B26 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B6FDB378CA2984B107BEB7DC /* StationWeatherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherApp.swift; sourceTree = "<group>"; };
 		DB2E7112B761EEB42367AB70 /* SharedSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSettings.swift; sourceTree = "<group>"; };
-		E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ZenMaruGothic-Bold.ttf"; sourceTree = "<group>"; };
 		E96F589A517A57CBBA7E8D3E /* StationForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationForecast.swift; sourceTree = "<group>"; };
 		F0D97EFE988A3CD3896F7001 /* StationWeatherWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = StationWeatherWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F94DC530B33560ECEA98723B /* ZenMaruGothic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ZenMaruGothic-Bold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		0AA28A755FDFC49D8F3FB011 /* Fonts */ = {
-			isa = PBXGroup;
-			children = (
-				92C06EA1D9D1CFA31126CB33 /* OFL-ZenMaruGothic.txt */,
-				E91AA881EC75A7F7171570A4 /* ZenMaruGothic-Bold.ttf */,
-			);
-			path = Fonts;
-			sourceTree = "<group>";
-		};
 		11E8A7D78112C19BDB51D40E /* App */ = {
 			isa = PBXGroup;
 			children = (
+				8C1A832610BCAD2863713B26 /* Assets.xcassets */,
 				077037552165C839490CE2BC /* ForecastSettingsView.swift */,
 				40DA1913CDE6B94CF494563E /* StationWeather.entitlements */,
 				B6FDB378CA2984B107BEB7DC /* StationWeatherApp.swift */,
@@ -85,6 +80,7 @@
 			isa = PBXGroup;
 			children = (
 				11E8A7D78112C19BDB51D40E /* App */,
+				D1D9721737BC0C542296D358 /* Fonts */,
 				713E1C5CDF0A0258004B7C25 /* Shared */,
 				F7F2AD557752640DFE80C34E /* Widget */,
 				8D09C679C842B7123B77E4E6 /* Products */,
@@ -109,6 +105,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		D1D9721737BC0C542296D358 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				78F3DA5FABF1F811ACAF8707 /* OFL-ZenMaruGothic.txt */,
+				F94DC530B33560ECEA98723B /* ZenMaruGothic-Bold.ttf */,
+			);
+			name = Fonts;
+			path = Widget/Fonts;
+			sourceTree = "<group>";
+		};
 		F7F2AD557752640DFE80C34E /* Widget */ = {
 			isa = PBXGroup;
 			children = (
@@ -116,7 +122,7 @@
 				8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */,
 				3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */,
 				3A42040EC67276FA2E1F409E /* Widget.entitlements */,
-				0AA28A755FDFC49D8F3FB011 /* Fonts */,
+				D1D9721737BC0C542296D358 /* Fonts */,
 			);
 			path = Widget;
 			sourceTree = "<group>";
@@ -147,6 +153,7 @@
 			buildConfigurationList = D06FA3DD79C172FDE79C1058 /* Build configuration list for PBXNativeTarget "StationWeather" */;
 			buildPhases = (
 				754F8723E14BEC11D6519E04 /* Sources */,
+				26469349102CF3073229BA84 /* Resources */,
 				24D58987036EAB41DFDB0930 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -201,12 +208,21 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		26469349102CF3073229BA84 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03178480C0038C86938D738C /* Assets.xcassets in Resources */,
+				85AE6D3BD5B6D68CA747BCCB /* OFL-ZenMaruGothic.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5DE586AA6F91CE108842342C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6132F7597A9443AB2AE3F5EE /* OFL-ZenMaruGothic.txt in Resources */,
-				927FA36EB6CAD9BB37DAB179 /* ZenMaruGothic-Bold.ttf in Resources */,
+				FBA88E05CCCFB78AA1CA2199 /* OFL-ZenMaruGothic.txt in Resources */,
+				8CD3B05C889CF7E8F9011000 /* ZenMaruGothic-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,6 +286,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/StationWeather.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -443,6 +460,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/StationWeather.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
