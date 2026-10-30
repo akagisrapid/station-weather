@@ -19,6 +19,8 @@ enum StationForecast: Int, CaseIterable, Sendable {
 
 /// 判定方法
 enum JudgeMethod: String, Codable, CaseIterable, Sendable {
+    /// 気象庁の予報(降水確率と天気)をランプに置き換える
+    case jma
     /// 過去3時間の気圧変化量(実機と同じ方式)
     case trend
     /// WeatherKit の10時間後の予報気圧
@@ -26,6 +28,7 @@ enum JudgeMethod: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
+        case .jma:      "気象庁の予報"
         case .trend:    "気圧の変化量"
         case .forecast: "予報気圧"
         }
@@ -34,9 +37,34 @@ enum JudgeMethod: String, Codable, CaseIterable, Sendable {
     /// 比較する時間幅(時間)
     var hours: Int {
         switch self {
+        case .jma:      10
         case .trend:    3
         case .forecast: 10
         }
+    }
+
+    /// 注意書きの枠に入れる2行
+    var captionLines: (String, String) {
+        switch self {
+        case .jma:
+            ("気象庁の予報で表示します", "駅の気圧計とは関係ありません")
+        case .trend, .forecast:
+            ("気圧の変化で予測します", "気象庁の予報とは関係ありません")
+        }
+    }
+
+    /// 選べる判定方法。自前で予想する方式は気象業務法の予報業務許可が要るので、DEBUG ビルドでだけ選べる
+    static var selectable: [JudgeMethod] {
+        #if DEBUG
+        allCases
+        #else
+        [.jma]
+        #endif
+    }
+
+    /// 選べない方式が保存されていたら気象庁の予報に戻す
+    var sanitized: JudgeMethod {
+        Self.selectable.contains(self) ? self : .jma
     }
 }
 

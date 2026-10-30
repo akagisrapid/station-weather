@@ -31,7 +31,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App/StationWeather.entitlements
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: 駅の天気予報
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: ウィジェットで現在地周辺の気圧を調べるために現在地を使用します
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: ウィジェットで現在地の天気予報を調べるために現在地を使用します
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO

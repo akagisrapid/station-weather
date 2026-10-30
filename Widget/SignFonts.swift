@@ -53,9 +53,10 @@ struct GoldTitle: View {
 // MARK: - 注意書きの枠
 
 /// 実物の枠:1行目の左右に横線、両端から縦線が2行目まで下り、下の角から短い横線
-///  ─── 気圧の変化で予測します ───
-/// └─ 気象庁の予報とは関係ありません ─┘
+///  ─── 気象庁の予報で表示します ───
+/// └─ 駅の気圧計とは関係ありません ─┘
 struct CaptionPlate: View {
+  let lines: (String, String)
   let size: CGFloat
 
   var body: some View {
@@ -65,11 +66,11 @@ struct CaptionPlate: View {
     VStack(spacing: size * 0.15) {
       HStack(spacing: size * 0.4) {
         Rectangle().fill(line).frame(height: lw)
-        Text("気圧の変化で予測します")
+        Text(lines.0)
           .layoutPriority(1)  // 横線より先に文字幅を確保する
         Rectangle().fill(line).frame(height: lw)
       }
-      Text("気象庁の予報とは関係ありません")
+      Text(lines.1)
         .padding(.horizontal, size * 0.9)
     }
     .font(SignFont.font(size))

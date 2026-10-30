@@ -11,7 +11,11 @@ import WidgetKit
 @MainActor
 @Observable
 final class ForecastSettingsModel: NSObject, CLLocationManagerDelegate {
-  var settings = SharedStore.loadSettings()
+  var settings: ForecastSettings = {
+    var s = SharedStore.loadSettings()
+    s.method = s.method.sanitized
+    return s
+  }()
   private(set) var authorization: CLAuthorizationStatus = .notDetermined
   private(set) var currentLocation: CLLocation?
 
@@ -89,15 +93,18 @@ struct ForecastSettingsView: View {
         }
       }
 
-      Section {
-        Picker("判定方法", selection: $model.settings.method) {
-          ForEach(JudgeMethod.allCases, id: \.self) { Text($0.title).tag($0) }
+      // リリースビルドでは気象庁の予報だけなので、選択肢ごと出さない
+      if JudgeMethod.selectable.count > 1 {
+        Section {
+          Picker("判定方法", selection: $model.settings.method) {
+            ForEach(JudgeMethod.selectable, id: \.self) { Text($0.title).tag($0) }
+          }
+          .pickerStyle(.segmented)
+        } header: {
+          Text("判定方法")
+        } footer: {
+          Text(methodDescription)
         }
-        .pickerStyle(.segmented)
-      } header: {
-        Text("判定方法")
-      } footer: {
-        Text(methodDescription)
       }
 
       Section {
@@ -105,12 +112,17 @@ struct ForecastSettingsView: View {
       } header: {
         Text("駅名")
       } footer: {
-        Text("「\(displayName)中心20Km圏内−10時間後の予報です」と表示されます")
+        Text(
+          model.settings.method == .jma
+            ? "「\(displayName)付近(予報区域名)−10時間後の予報です」と表示されます"
+            : "「\(displayName)中心20Km圏内−10時間後の予報です」と表示されます")
       }
 
       Section("このアプリについて") {
+        LabeledContent("予報データ") { Text("気象庁") }
         // WeatherKit の規約で必須:Apple Weather の表示と法的表示ページへのリンク
-        if let attribution {
+        // (WeatherKit を使う方式を選べるときだけ)
+        if JudgeMethod.selectable.count > 1, let attribution {
           Link(destination: attribution.legalPageURL) {
             LabeledContent("気象データ") { Text("\u{F8FF}Weather") }
           }
@@ -137,6 +149,8 @@ struct ForecastSettingsView: View {
 
   private var methodDescription: String {
     switch model.settings.method {
+    case .jma:
+      "気象庁の予報(降水確率と天気)を看板の4つのランプに置き換えて表示します。"
     case .trend:
       "過去3時間の気圧の変化から予測します。実際の駅の天気予報と同じ方式です。"
     case .forecast:

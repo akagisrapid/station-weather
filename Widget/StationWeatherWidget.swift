@@ -12,7 +12,7 @@ struct StationWeatherWidget: Widget {
             StationWeatherView(entry: entry)
         }
         .configurationDisplayName("駅の天気予報")
-        .description("気圧の変化で10時間後の天気を予測します")
+        .description("気象庁の予報を駅の天気予報のランプで表示します")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
@@ -67,7 +67,7 @@ struct StationWeatherView: View {
         VStack(spacing: 4) {
             GoldTitle(size: 13)
             LampGrid(lit: entry.forecast, spacing: 5, labelSize: 5.5)
-            Attribution(size: 5)
+            Attribution(method: entry.method, size: 5)
         }
         .padding(11)
     }
@@ -78,7 +78,7 @@ struct StationWeatherView: View {
             // 看板文字はひと固まりにして、余白は上下に振り分ける
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
-                Header(titleSize: 21, captionSize: 8.5)
+                Header(method: entry.method, titleSize: 21, captionSize: 8.5)
                 VStack(spacing: 1) {
                     ForEach(footerLines, id: \.self) { Text($0) }
                 }
@@ -89,7 +89,7 @@ struct StationWeatherView: View {
                 .minimumScaleFactor(0.5)
                 .padding(.top, 8)
                 Spacer(minLength: 0)
-                Attribution(size: 6)
+                Attribution(method: entry.method, size: 6)
             }
             .frame(maxWidth: .infinity)
             LampGrid(lit: entry.forecast, spacing: 5, labelSize: 6)
@@ -100,7 +100,7 @@ struct StationWeatherView: View {
     // 大:実機の中央パネルをそのまま
     private var large: some View {
         VStack(spacing: 8) {
-            Header(titleSize: 24, captionSize: 10)
+            Header(method: entry.method, titleSize: 24, captionSize: 10)
             LampGrid(lit: entry.forecast, spacing: 10, labelSize: 10)
                 .frame(maxHeight: .infinity)
             Text(footerLines.joined(separator: "-"))
@@ -110,13 +110,15 @@ struct StationWeatherView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             HStack {
-                if let r = entry.reading {
+                if let j = entry.jma {
+                    Text("降水確率 今\(j.popNow)% → 10h後\(j.popLater)%")
+                } else if let r = entry.reading {
                     Text(r.method == .trend
                          ? String(format: "%.1fhPa  過去3h %+.1fhPa", r.current, r.delta)
                          : String(format: "%.1fhPa  10h後 %+.1fhPa", r.current, r.delta))
                 }
                 Spacer()
-                Attribution(size: 7)
+                Attribution(method: entry.method, size: 7)
             }
             .font(.system(size: 7, design: .monospaced))
             .foregroundStyle(Palette.cream.opacity(0.35))
@@ -126,9 +128,14 @@ struct StationWeatherView: View {
 
     private var footerLines: [String] {
         switch entry.status {
-        case .ok:         ["\(entry.stationName)中心20Km圏内", "10時間後の予報です"]
+        case .ok:
+            if let jma = entry.jma {
+                ["\(entry.stationName)付近(\(jma.areaName))", "10時間後の予報です"]
+            } else {
+                ["\(entry.stationName)中心20Km圏内", "10時間後の予報です"]
+            }
         case .noLocation: ["位置情報を", "取得できません"]
-        case .failed:     ["気圧データを", "取得できません"]
+        case .failed:     [entry.method == .jma ? "予報を" : "気圧データを", "取得できません"]
         }
     }
 
@@ -140,22 +147,24 @@ struct StationWeatherView: View {
 // MARK: - Parts
 
 struct Header: View {
+    let method: JudgeMethod
     let titleSize: CGFloat
     let captionSize: CGFloat
 
     var body: some View {
         VStack(spacing: titleSize * 0.2) {
             GoldTitle(size: titleSize)
-            CaptionPlate(size: captionSize)
+            CaptionPlate(lines: method.captionLines, size: captionSize)
         }
     }
 }
 
 struct Attribution: View {
+    let method: JudgeMethod
     let size: CGFloat
     var body: some View {
-        // WeatherKit の帰属表示( Weather)
-        Text("\u{F8FF}Weather")
+        // 気象庁の予報なら出典、WeatherKit なら帰属表示( Weather)
+        Text(method == .jma ? "出典:気象庁" : "\u{F8FF}Weather")
             .font(.system(size: size, weight: .medium))
             .foregroundStyle(Palette.cream.opacity(0.45))
     }

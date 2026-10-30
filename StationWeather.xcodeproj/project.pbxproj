@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03178480C0038C86938D738C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C1A832610BCAD2863713B26 /* Assets.xcassets */; };
 		09F21779FDDEBC231FC3CDE4 /* SignFonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */; };
+		411ECB0EB02B716D08703CBF /* JMAForecastService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF9FCDECF068892DFF05A88A /* JMAForecastService.swift */; };
 		11CD5761032932AF4A8CD73F /* ForecastSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077037552165C839490CE2BC /* ForecastSettingsView.swift */; };
 		2731A2010155E9FB4588243D /* SharedSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2E7112B761EEB42367AB70 /* SharedSettings.swift */; };
 		65BA279DB2A3EA4BAD4B949B /* StationWeatherWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0D97EFE988A3CD3896F7001 /* StationWeatherWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -50,6 +51,7 @@
 /* Begin PBXFileReference section */
 		077037552165C839490CE2BC /* ForecastSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastSettingsView.swift; sourceTree = "<group>"; };
 		1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignFonts.swift; sourceTree = "<group>"; };
+		CF9FCDECF068892DFF05A88A /* JMAForecastService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JMAForecastService.swift; sourceTree = "<group>"; };
 		3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationWeatherWidget.swift; sourceTree = "<group>"; };
 		3A42040EC67276FA2E1F409E /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		40DA1913CDE6B94CF494563E /* StationWeather.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StationWeather.entitlements; sourceTree = "<group>"; };
@@ -119,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				1D4EA2EFB315DE8E1FE9093F /* SignFonts.swift */,
+				CF9FCDECF068892DFF05A88A /* JMAForecastService.swift */,
 				8355B3B3A22577EB9730AB56 /* StationWeatherProvider.swift */,
 				3758B7E22CEA451A34AA24A1 /* StationWeatherWidget.swift */,
 				3A42040EC67276FA2E1F409E /* Widget.entitlements */,
@@ -246,6 +249,7 @@
 			files = (
 				D6F756F784F571BE9F192141 /* SharedSettings.swift in Sources */,
 				09F21779FDDEBC231FC3CDE4 /* SignFonts.swift in Sources */,
+				411ECB0EB02B716D08703CBF /* JMAForecastService.swift in Sources */,
 				8D68872E45B4834AC3462E73 /* StationForecast.swift in Sources */,
 				DE93C8D92D3E865942FFF8FF /* StationWeatherProvider.swift in Sources */,
 				FFCE41E2DB1A7BE610C00724 /* StationWeatherWidget.swift in Sources */,
@@ -292,7 +296,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "駅の天気予報";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ウィジェットで現在地周辺の気圧を調べるために現在地を使用します";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ウィジェットで現在地の天気予報を調べるために現在地を使用します";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -466,7 +470,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "駅の天気予報";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ウィジェットで現在地周辺の気圧を調べるために現在地を使用します";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ウィジェットで現在地の天気予報を調べるために現在地を使用します";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (

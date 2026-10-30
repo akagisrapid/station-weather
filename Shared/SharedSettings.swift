@@ -22,7 +22,7 @@ struct ForecastSettings: Codable, Equatable, Sendable {
     var source: ForecastLocationSource = .current
     var place: SavedPlace?
     var stationName: String = "当駅"
-    var method: JudgeMethod = .trend
+    var method: JudgeMethod = .jma
 
     init() {}
 
@@ -32,7 +32,7 @@ struct ForecastSettings: Codable, Equatable, Sendable {
         source      = try c.decodeIfPresent(ForecastLocationSource.self, forKey: .source) ?? .current
         place       = try c.decodeIfPresent(SavedPlace.self, forKey: .place)
         stationName = try c.decodeIfPresent(String.self, forKey: .stationName) ?? "当駅"
-        method      = try c.decodeIfPresent(JudgeMethod.self, forKey: .method) ?? .trend
+        method      = try c.decodeIfPresent(JudgeMethod.self, forKey: .method) ?? .jma
     }
 }
 

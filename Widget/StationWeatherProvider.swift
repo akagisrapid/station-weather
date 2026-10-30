@@ -6,11 +6,12 @@ import WidgetKit
 // MARK: - 設定(ウィジェット長押し→編集)
 
 enum JudgeMode: String, AppEnum {
-    case app, trend, forecast
+    case app, jma, trend, forecast
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "判定方法"
     static let caseDisplayRepresentations: [JudgeMode: DisplayRepresentation] = [
         .app: "アプリの設定に従う",
+        .jma: "気象庁の予報",
         .trend: "気圧の変化量(過去3時間)",
         .forecast: "予報気圧(10時間後)",
     ]
@@ -29,7 +30,7 @@ enum LocationMode: String, AppEnum {
 
 struct StationWeatherIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "駅の天気予報"
-    static let description = IntentDescription("気圧の変化から10時間後の天気を予測します")
+    static let description = IntentDescription("気象庁の予報を駅の天気予報のランプで表示します")
 
     @Parameter(title: "地点", default: .app)
     var mode: LocationMode
@@ -60,13 +61,16 @@ struct StationWeatherEntry: TimelineEntry {
 
     let date: Date
     let forecast: StationForecast?
-    let reading: PressureReading?
+    let method: JudgeMethod
+    var reading: PressureReading? = nil
+    var jma: JMAReading? = nil
     let stationName: String
     let status: Status
 
     static func sample(_ f: StationForecast = .worse) -> Self {
-        .init(date: .now, forecast: f,
-              reading: .init(current: 1006.4, delta: -1.6, method: .trend),
+        .init(date: .now, forecast: f, method: .jma,
+              jma: .init(areaName: "埼玉県南部", popNow: 20, popLater: 60,
+                         laterCategory: .rain, laterText: "くもり 夜 雨"),
               stationName: "当駅", status: .ok)
     }
 }
@@ -75,6 +79,7 @@ struct StationWeatherEntry: TimelineEntry {
 
 struct StationWeatherProvider: AppIntentTimelineProvider {
     private let judge = ForecastJudge()
+    private let jmaJudge = JMAJudge()
 
     func placeholder(in context: Context) -> StationWeatherEntry { .sample() }
 
@@ -84,7 +89,8 @@ struct StationWeatherProvider: AppIntentTimelineProvider {
 
     func timeline(for configuration: StationWeatherIntent, in context: Context) async -> Timeline<StationWeatherEntry> {
         let entry = await makeEntry(configuration)
-        let next = Date.now.addingTimeInterval(30 * 60)
+        // 気象庁の予報は数時間ごとの発表なので、気圧より間隔を空ける
+        let next = Date.now.addingTimeInterval(TimeInterval(entry.method == .jma ? 60 : 30) * 60)
         return Timeline(entries: [entry], policy: .after(next))
     }
 
@@ -110,22 +116,29 @@ struct StationWeatherProvider: AppIntentTimelineProvider {
 
         let name = rawName.isEmpty ? "当駅" : rawName
 
+        // リリースビルドでは気象庁の予報だけ(選べない方式は .sanitized で戻す)
         let method: JudgeMethod = switch config.judgeMode {
-        case .app:      SharedStore.loadSettings().method
-        case .trend:    .trend
-        case .forecast: .forecast
+        case .app:      SharedStore.loadSettings().method.sanitized
+        case .jma:      .jma
+        case .trend:    JudgeMethod.trend.sanitized
+        case .forecast: JudgeMethod.forecast.sanitized
         }
 
         guard let location else {
-            return .init(date: .now, forecast: nil, reading: nil, stationName: name, status: .noLocation)
+            return .init(date: .now, forecast: nil, method: method, stationName: name, status: .noLocation)
         }
 
         do {
+            if method == .jma {
+                let jma = try await JMAForecastService.fetch(at: location)
+                return .init(date: .now, forecast: jmaJudge.judge(jma), method: method, jma: jma,
+                             stationName: name, status: .ok)
+            }
             let reading = try await PressureService.fetch(at: location, method: method)
-            return .init(date: .now, forecast: judge.judge(reading), reading: reading,
+            return .init(date: .now, forecast: judge.judge(reading), method: method, reading: reading,
                          stationName: name, status: .ok)
         } catch {
-            return .init(date: .now, forecast: nil, reading: nil, stationName: name, status: .failed)
+            return .init(date: .now, forecast: nil, method: method, stationName: name, status: .failed)
         }
     }
 }
@@ -140,7 +153,8 @@ enum PressureService {
         // trend: 4時間前〜1時間後 / forecast: 現在〜11時間後
         let range: (start: Date, end: Date) = switch method {
         case .trend:    (now.addingTimeInterval(-4 * 3600), now.addingTimeInterval(3600))
-        case .forecast: (now, now.addingTimeInterval(11 * 3600))
+        // .jma は JMAForecastService で取るので、実際には呼ばれない
+        case .forecast, .jma: (now, now.addingTimeInterval(11 * 3600))
         }
 
         let (current, hourly) = try await WeatherService.shared.weather(
@@ -161,7 +175,7 @@ enum PressureService {
             let pastHPa = past.pressure.converted(to: .hectopascals).value
             return PressureReading(current: nowHPa, delta: (nowHPa - pastHPa) / hours * 3, method: .trend)
 
-        case .forecast:
+        case .forecast, .jma:
             // 10時間後の予報気圧と現在気圧の差
             let target = now.addingTimeInterval(10 * 3600)
             guard let future = closest(in: Array(hourly), to: target),
